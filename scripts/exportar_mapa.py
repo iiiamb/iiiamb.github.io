@@ -37,8 +37,9 @@ DIR_CAPTURAS = RAIZ / "capturas"
 
 # Proporción 16:10. El mapa se centra en un punto fijo (DESPLAZAMIENTO_CENTRO de
 # map.js), así que el ancho solo define cuánto se separan los controles de la
-# cuenca: con 1000 px las referencias quedan a 29 px de la cuenca.
-# A 300 dpi: 2000 × 1250 px = 169 × 106 mm.
+# cuenca: con 1000 px CSS las referencias (sin casillas, por ?captura) quedan a
+# 48 px CSS de la cuenca.
+# Con ESCALA 2, a 300 dpi: 2000 × 1250 px de la imagen = 169 × 106 mm.
 VIEWPORT = (1000, 625)
 ESCALA = 2
 DPI = 300

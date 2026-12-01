@@ -132,14 +132,17 @@ function init () {
   // Paneles que fijan el orden de dibujo de las capas.
   crearPaneles(map);
 
+  // Capas vectoriales. Cada una va en su panel, así que el orden de dibujo lo da
+  // PANELES en capas.js y no el orden en que se agregan acá.
+
   // Agregar capa de sectores al mapa principal
   cuenca.capa.addTo(map);
 
-  // Agregar unidades de humedal (sobre los sectores, debajo del embalse y la red hídrica).
+  // Agregar unidades de humedal.
   const unidadesHumedal = crearUnidadesHumedal();
   unidadesHumedal.capa.addTo(map);
 
-  // Agregar embalse del Dique Roggero (debajo de la red hídrica).
+  // Agregar embalse del Dique Roggero.
   const embalseRoggero = crearEmbalseRoggero();
   embalseRoggero.capa.addTo(map);
 

@@ -1,5 +1,6 @@
 import * as L from 'leaflet';
 import { redHidricaGeojson } from 'geojs/red_hidrica.js';
+import { SIMBOLOGIA } from 'modulos/simbologia.js';
 
 // Etiquetas con el nombre de algunos cursos de agua.
 //
@@ -14,7 +15,11 @@ import { redHidricaGeojson } from 'geojs/red_hidrica.js';
 // La etiqueta tiene una sola inclinación: la de la cuerda entre los puntos de la línea
 // que quedan a media etiqueta antes y después del centro. Se recalcula con cada zoom
 // porque el largo de la etiqueta, medido sobre la línea, cambia con la escala.
+//
+// Hoy todas van arriba de la línea, con el texto de Name. Tipografía, tamaño y
+// halo: .etiqueta_curso_texto en map.css; color: COLOR_ETIQUETAS.
 const ETIQUETAS_CURSOS = [
+  // Arias: solo la feature larga; la otra con ese nombre (fid 118, aislada al norte) no se etiqueta.
   { fid: 102, posicion: 0.50 },              // Arroyo Arias
   { fid: 53,  posicion: 0.65 },              // Arroyo La Choza
   { fid: 54,  posicion: 0.40 },              // Arroyo El Durazno
@@ -26,6 +31,10 @@ const ZOOM_MINIMO_ETIQUETAS = 10;
 
 // Separación en píxeles entre la línea y el borde de la etiqueta.
 const SEPARACION = 3;
+
+// Color del texto: el de la red hídrica en simbologia.js, así cambian juntos.
+// Para usar otro, reemplazar por un color CSS escrito a mano, p. ej. '#003d99'.
+const COLOR_ETIQUETAS = SIMBOLOGIA.redHidrica.mapa.color;
 
 
 // Parte más larga de la feature, como lista de [lat, lng].
@@ -81,6 +90,7 @@ export function crearEtiquetasCursos(map) {
     const feature = redHidricaGeojson.features.find(f => f.properties.fid === fid);
     const span = L.DomUtil.create('span', 'etiqueta_curso_texto');
     span.textContent = texto ?? feature.properties.Name;
+    span.style.color = COLOR_ETIQUETAS;
     const marcador = L.marker(
       [0, 0],
       {

@@ -2,9 +2,10 @@
 
 Sitio estático del IIIA (CONICET-UNSAM) en GitHub Pages. El contenido principal es el mapa de la cuenca del Río Reconquista del PUE, en `pue/mapas/cuenca_reconquista/`. Se modifica poco.
 
-- Pendientes: `docs/pendientes.md`. Al cerrar un punto, tildarlo en el mismo commit.
+- Pendientes: `docs/pendientes.md`. Al resolver un punto, borrarlo en el mismo commit.
 - Especificaciones: `docs/specs/`, un archivo por mapa. Las decisiones de diseño se registran ahí.
-- `CLAUDE.md`, `docs/` y `scripts/` están excluidos de la publicación en `_config.yml`.
+- Con cada cambio en el código, revisar la documentación (`docs/specs/`, `docs/pendientes.md`, este archivo y los comentarios del código) y ajustarla al cambio en el mismo commit.
+- `CLAUDE.md`, `docs/`, `scripts/` y `capturas/` están excluidos de la publicación en `_config.yml`. `capturas/` (salida de `scripts/exportar_mapa.py`) tampoco va a git.
 
 ## Convenciones
 - JavaScript: camelCase para variables y funciones, MAYÚSCULAS para constantes, nombres en castellano. Clases CSS e ids del DOM quedan como están.

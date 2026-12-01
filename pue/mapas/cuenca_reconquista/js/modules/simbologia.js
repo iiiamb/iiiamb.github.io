@@ -12,7 +12,7 @@
 //   clases:  en el orden de la leyenda; valor (del campo), etiqueta y estilo propio.
 //
 // El orden de las capas acá es el orden en la leyenda. El orden de dibujo en el
-// mapa lo da map.js.
+// mapa lo da PANELES en capas.js.
 //
 // Estilo en el mapa:     { ...mapa, ...clase.estilo }
 // Estilo en la leyenda:  { ...mapa, ...clase.estilo, ...leyenda }
@@ -49,6 +49,8 @@ export const SIMBOLOGIA = {
     ],
   },
   // Estilo de unidades_humedal.qml (QGIS): borde de 0.26 mm ≈ 1 px, relleno opaco.
+  // Los valores van como vienen en los datos (sin tildes y con "artifical");
+  // las etiquetas, corregidas.
   unidadesHumedal: {
     tipo: 'poligono',
     enLeyenda: true,
@@ -61,7 +63,7 @@ export const SIMBOLOGIA = {
       { valor: 'Canada',                              etiqueta: 'Cañada',                              estilo: { color: '#a0e188', fillColor: '#a0e188' } },
       { valor: 'Canal activo',                        etiqueta: 'Canal activo',                        estilo: { color: '#232323', fillColor: '#000000' } },
       { valor: 'Cubeta',                              etiqueta: 'Cubeta',                              estilo: { color: '#010adc', fillColor: '#010adc' } },
-      { valor: 'Humedal artifical y aguas profundas', etiqueta: 'Humedal artifical y aguas profundas', estilo: { color: '#49b1ff', fillColor: '#49b1ff' } },
+      { valor: 'Humedal artifical y aguas profundas', etiqueta: 'Humedal artificial y aguas profundas', estilo: { color: '#49b1ff', fillColor: '#49b1ff' } },
       { valor: 'Planicie de inundacion',              etiqueta: 'Planicie de inundación',              estilo: { color: '#b690fd', fillColor: '#c889fa' } },
     ],
   },
