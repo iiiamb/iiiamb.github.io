@@ -59,7 +59,7 @@ En `etiquetas.js`, sobre la red hídrica: Arroyo Arias (fid 102), Arroyo La Choz
 - `ETIQUETAS_CURSOS` también acepta `lado: 'abajo'` y `texto`, que ninguna etiqueta usa ahora.
 
 ## Interacciones
-- Actuales: zoom, desplazamiento, minimapa sincronizado, escala, referencias, etiquetas de cursos de agua desde zoom 10, popup al hacer click en una unidad de humedal, casillas en las referencias para ocultar capas.
+- Actuales: zoom, desplazamiento, minimapa sincronizado, escala, referencias, etiquetas de cursos de agua desde zoom 10, popup al hacer click en una unidad de humedal, casillas en las referencias para ocultar capas, enlace "Eje 1" junto al título "Unidades de Humedal" de las referencias.
 - Previstas: ver `docs/pendientes.md`.
 
 ## Captura en PNG
@@ -96,3 +96,4 @@ Registrar acá las decisiones de diseño con fecha.
 - 2026-12-01: la etiqueta de la clase "Humedal artifical y aguas profundas" se corrige a "artificial"; el valor en `simbologia.js` y en los datos queda como viene.
 - 2026-12-01: la captura usa por defecto un commit fijo (`4d469d6`) en lugar de `HEAD`, para que los cambios al mapa que vienen después no entren en la captura de la página del IIIA.
 - 2026-12-01: controles reubicados porque el lado derecho del mapa quedaba sobrecargado: minimapa arriba a la izquierda, zoom arriba a la derecha y referencias abajo a la derecha (encima de los créditos). La escala sigue abajo a la izquierda: sin los botones de zoom a la izquierda, ya no hace falta el `margin-left: 54px`. En su lugar queda a 10 px de los bordes, como los demás controles; con los 5 px de `leaflet.css` se veía más pegada que los botones de zoom. `DESPLAZAMIENTO_CENTRO` se mantiene porque así se ve bien, aunque ya no sirve para alejar la cuenca del minimapa. La captura no incluye este cambio (usa el commit `4d469d6`).
+- 2026-12-01: en las referencias, el título de la sección dice "Unidades de Humedal - Eje 1". "Eje 1" enlaza a la página del PUE sobre el trabajo con que se hizo el inventario de unidades de humedal (https://iiia.conicet.gov.ar/pue/analisis-estructural-y-funcional-de-los-humedales-de-la-cuenca-del-rio-reconquista/). Se abre en una pestaña nueva, con `rel="noopener"`. Solo el título va en negrita; el guion y el enlace, no. `seccion` en `simbologia.js` pasa a ser `{ titulo, enlace: { texto, url } }`, con el enlace opcional. Con las casillas visibles, las referencias miden 245 px de ancho.

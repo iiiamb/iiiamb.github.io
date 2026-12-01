@@ -16,9 +16,14 @@ export function crearReferencias(mostrar) {
 
     div.innerHTML = '<h4>Referencias</h4>';
 
-    entradasLeyenda().forEach(({ tipo, nombreCapa, valor, etiqueta, estilo }) => {
+    entradasLeyenda().forEach(({ tipo, nombreCapa, valor, etiqueta, estilo, enlace }) => {
       if (tipo === 'seccion') {
-        div.innerHTML += `<h5 class="ref_seccion">${etiqueta}</h5>`;
+        // Enlace opcional después del título, en una pestaña nueva. rel="noopener":
+        // la página abierta no puede acceder a esta (window.opener).
+        const enlaceHtml = enlace
+          ? `<span class="ref_seccion_enlace"> - <a href="${enlace.url}" target="_blank" rel="noopener">${enlace.texto}</a></span>`
+          : '';
+        div.innerHTML += `<h5 class="ref_seccion">${etiqueta}${enlaceHtml}</h5>`;
         return;
       }
 

@@ -3,7 +3,9 @@
 // Cada capa tiene:
 //   tipo:    'poligono' o 'linea' (cómo se dibuja la muestra en la leyenda).
 //   enLeyenda: true si la capa aparece en el panel de referencias.
-//   seccion: título que agrupa las clases de la capa en la leyenda (opcional).
+//   seccion: título que agrupa las clases de la capa en la leyenda (opcional):
+//            { titulo, enlace }, con enlace opcional { texto, url } que se muestra
+//            después del título y abre en una pestaña nueva.
 //   campo:   propiedad del GeoJSON que define la clase (sin campo, una sola clase).
 //   mapa:    estilo común a todas las clases, con opciones de Leaflet
 //            (color, weight, opacity, fillColor, fillOpacity).
@@ -54,7 +56,14 @@ export const SIMBOLOGIA = {
   unidadesHumedal: {
     tipo: 'poligono',
     enLeyenda: true,
-    seccion: 'Unidades de Humedal',
+    seccion: {
+      titulo: 'Unidades de Humedal',
+      // Página del PUE sobre el trabajo con que se hizo el inventario de unidades de humedal.
+      enlace: {
+        texto: 'Eje 1',
+        url: 'https://iiia.conicet.gov.ar/pue/analisis-estructural-y-funcional-de-los-humedales-de-la-cuenca-del-rio-reconquista/',
+      },
+    },
     campo: 'UH_nombre',
     mapa: { weight: 1, opacity: 1, fillOpacity: 1 },
     leyenda: { },
@@ -93,7 +102,7 @@ export function entradasLeyenda() {
   return Object.entries(SIMBOLOGIA)
     .filter(([, capa]) => capa.enLeyenda)
     .flatMap(([nombreCapa, capa]) => [
-      ...(capa.seccion ? [{ tipo: 'seccion', etiqueta: capa.seccion }] : []),
+      ...(capa.seccion ? [{ tipo: 'seccion', etiqueta: capa.seccion.titulo, enlace: capa.seccion.enlace }] : []),
       ...capa.clases.map(clase => ({
         tipo: capa.tipo,
         nombreCapa,

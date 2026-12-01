@@ -47,6 +47,11 @@
   font-weight: bold;
 }
 
+/* Enlace después del título (seccion.enlace): sin negrita, solo el título va en negrita. */
+.legend .ref_seccion_enlace {
+  font-weight: normal;
+}
+
 .legend .ref_item {
   display: flex;
   align-items: center;
