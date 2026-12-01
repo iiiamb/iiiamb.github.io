@@ -27,7 +27,7 @@ function init () {
   const centroideBbox = cuenca.capa.getBounds().getCenter();
 
   // Centro del mapa: el de la cuenca corrido al sureste (px en ZOOM_INICIAL),
-  // para que la cuenca quede arriba a la izquierda, lejos del minimapa.
+  // así la cuenca queda corrida hacia arriba a la izquierda. Elegido a ojo.
   const ZOOM_INICIAL = 10;
   const DESPLAZAMIENTO_CENTRO = L.point(55, 15);
   const centroMapa = L.CRS.EPSG3857.pointToLatLng(
@@ -42,10 +42,18 @@ function init () {
       attributionControl: false,
       center: centroMapa,
       zoom: ZOOM_INICIAL,
-      zoomControl: true,
+      // Los botones de zoom se agregan abajo, arriba a la derecha.
+      zoomControl: false,
       layers: [argenmapGris]
     }
   );
+
+  // Ubicación de los controles: minimapa arriba a la izquierda, zoom arriba a
+  // la derecha, escala abajo a la izquierda, referencias y créditos abajo a la
+  // derecha.
+
+  // Botones de zoom
+  L.control.zoom({ position: 'topright' }).addTo(map);
 
   // Scalebar
   const scalebar = L.control.scale(
@@ -87,7 +95,7 @@ function init () {
   // Control minimapa
   //=====
 
-  const mmCtrl = L.control({position: 'bottomright'});
+  const mmCtrl = L.control({position: 'topleft'});
 
   // onAdd(): Crear y devolver el elemento DOM del panel
   mmCtrl.onAdd = function (map) {

@@ -15,6 +15,16 @@ Mapa base de presentación del Proyecto de Unidad Ejecutora. Se ve en https://ii
 - Principal: Argenmap gris (IGN), zoom 5 a 20.
 - Minimapa: Argenmap (IGN), zoom máximo 15, zoom del principal menos 5, recuadro de la vista actual.
 
+## Controles
+| esquina | control |
+|---|---|
+| arriba a la izquierda | minimapa |
+| arriba a la derecha | botones de zoom |
+| abajo a la izquierda | escala gráfica |
+| abajo a la derecha | referencias, encima de los créditos |
+
+Cada control se ubica con su `position` de Leaflet, en `map.js` y `referencias.js`. Todos quedan a 10 px de los bordes de la ventana, salvo los créditos, que van pegados al borde como es habitual en Leaflet. La escala necesita un ajuste en `map.css`, porque `leaflet.css` la deja a 5 px. Con 1000 × 625 px y las casillas visibles, la cuenca queda a 46 px del minimapa y a 68 px de las referencias.
+
 ## Créditos
 Abajo a la derecha, sin el prefijo de Leaflet, cada uno con enlace: IIIA + Argenmap + Leaflet + OpenStreetMap. OpenStreetMap va por el embalse del Dique Roggero.
 
@@ -60,7 +70,11 @@ Sin `--commit`, captura el commit `4d469d6` (2026-12-01, `COMMIT_POR_DEFECTO` en
 Unidades: en esta especificación, "px" son píxeles CSS del mapa en el navegador (en la captura, del viewport). Los píxeles del PNG se indican como "px de la imagen"; con escala 2, cada px CSS son 2 px de la imagen.
 
 - Viewport 1000 × 625 px (16:10), escala 2: 2000 × 1250 px de la imagen, marcado a 300 dpi (169 × 106 mm).
-- Abre el mapa con `?captura`: `map.js` agrega la clase `captura` a `<html>` y `map.css` oculta las casillas de las referencias. Sin casillas, las referencias miden 223 px de ancho y quedan a 48 px de la cuenca.
+- Abre el mapa con `?captura`: `map.js` agrega la clase `captura` a `<html>` y `map.css` oculta las casillas de las referencias.
+
+En el commit por defecto (`4d469d6`) los controles están en su ubicación anterior, no en la de "Controles": zoom arriba a la izquierda, referencias arriba a la derecha y minimapa abajo a la derecha. En esa captura:
+
+- Las referencias, sin casillas, miden 223 px de ancho y quedan a 48 px de la cuenca.
 - Los botones de zoom ocupan de 10 a 44 px desde el borde izquierdo y la escala gráfica empieza a 54 px (88 y 108 px de la imagen). Se pueden recortar hasta 100 px de la imagen desde la izquierda para sacar los botones sin cortar la escala.
 - No depende solo del commit: Leaflet (fijado en 1.9.4) y las teselas del IGN se descargan al capturar. Dos corridas seguidas difieren en unos pocos píxeles del minimapa (diferencia máxima 2/255).
 
@@ -81,3 +95,4 @@ Registrar acá las decisiones de diseño con fecha.
 - 2026-12-01: el color de las etiquetas de cursos de agua se toma del de la red hídrica en `simbologia.js` (`COLOR_ETIQUETAS` en `etiquetas.js`) en lugar de estar copiado en `map.css`. Se puede reemplazar por un color escrito a mano.
 - 2026-12-01: la etiqueta de la clase "Humedal artifical y aguas profundas" se corrige a "artificial"; el valor en `simbologia.js` y en los datos queda como viene.
 - 2026-12-01: la captura usa por defecto un commit fijo (`4d469d6`) en lugar de `HEAD`, para que los cambios al mapa que vienen después no entren en la captura de la página del IIIA.
+- 2026-12-01: controles reubicados porque el lado derecho del mapa quedaba sobrecargado: minimapa arriba a la izquierda, zoom arriba a la derecha y referencias abajo a la derecha (encima de los créditos). La escala sigue abajo a la izquierda: sin los botones de zoom a la izquierda, ya no hace falta el `margin-left: 54px`. En su lugar queda a 10 px de los bordes, como los demás controles; con los 5 px de `leaflet.css` se veía más pegada que los botones de zoom. `DESPLAZAMIENTO_CENTRO` se mantiene porque así se ve bien, aunque ya no sirve para alejar la cuenca del minimapa. La captura no incluye este cambio (usa el commit `4d469d6`).

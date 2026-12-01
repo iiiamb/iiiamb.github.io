@@ -13,10 +13,13 @@
   margin: auto;
 }
 
-/* Escala a la derecha de los botones de zoom (10 + 34 + 10 px), para poder
-   recortar los botones de la captura sin cortar la escala. */
+/* Escala a 10 px de los bordes, como los demás controles (leaflet.css le da 5 px). */
 .leaflet-left .leaflet-control-scale {
-  margin-left: 54px;
+  margin-left: 10px;
+}
+
+.leaflet-bottom .leaflet-control-scale {
+  margin-bottom: 10px;
 }
 
 /* Panel de referencias */

@@ -4,7 +4,9 @@ import { entradasLeyenda } from 'modulos/simbologia.js';
 // mostrar: por cada capa de la leyenda (nombre en SIMBOLOGIA), una función
 // (valor, visible) que muestra u oculta la clase con ese valor.
 export function crearReferencias(mostrar) {
-  const panelReferencias = L.control({ position: 'topright' });
+  // Abajo a la derecha, sobre los créditos (en las esquinas de abajo, Leaflet
+  // apila cada control nuevo encima de los anteriores).
+  const panelReferencias = L.control({ position: 'bottomright' });
 
   panelReferencias.onAdd = function () {
     const div = L.DomUtil.create('div', 'info legend');
