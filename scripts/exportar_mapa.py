@@ -18,6 +18,10 @@ cambiar si el IGN actualiza el mapa base.
 
 Uso, desde cualquier directorio:
     python3 scripts/exportar_mapa.py [--commit REF] [--salida ARCHIVO]
+
+Sin --commit captura COMMIT_POR_DEFECTO, no HEAD: los cambios al mapa
+posteriores a ese commit no entran en la captura. Para incluirlos, pasar
+--commit HEAD (u otro) o actualizar COMMIT_POR_DEFECTO.
 """
 import argparse
 import shutil
@@ -34,6 +38,10 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 RUTA_MAPA = "pue/mapas/cuenca_reconquista/"
 DIR_CAPTURAS = RAIZ / "capturas"
+
+# Commit que se captura si no se pasa --commit: 4d469d6, del 2026-12-01, el
+# último antes de los cambios al mapa que no van en la captura.
+COMMIT_POR_DEFECTO = "4d469d6"
 
 # Proporción 16:10. El mapa se centra en un punto fijo (DESPLAZAMIENTO_CENTRO de
 # map.js), así que el ancho solo define cuánto se separan los controles de la
@@ -122,7 +130,10 @@ def fijar_dpi(ruta, dpi):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--commit", default="HEAD", help="commit, rama o tag (por defecto HEAD)")
+    p.add_argument(
+        "--commit", default=COMMIT_POR_DEFECTO,
+        help=f"commit, rama o tag (por defecto {COMMIT_POR_DEFECTO}, no HEAD)",
+    )
     p.add_argument("--salida", type=Path, help="PNG de salida (por defecto capturas/cuenca_reconquista_<sha>.png)")
     args = p.parse_args()
 

@@ -55,6 +55,8 @@ En `etiquetas.js`, sobre la red hídrica: Arroyo Arias (fid 102), Arroyo La Choz
 ## Captura en PNG
 `python3 scripts/exportar_mapa.py [--commit REF] [--salida ARCHIVO]` extrae el commit con `git archive`, lo sirve en localhost y lo captura con Chromium headless. Por defecto escribe `capturas/cuenca_reconquista_<sha>.png` (excluido de Jekyll y de git).
 
+Sin `--commit`, captura el commit `4d469d6` (2026-12-01, `COMMIT_POR_DEFECTO` en el script), no `HEAD`: los cambios al mapa posteriores no entran en la captura. Para incluirlos, pasar `--commit HEAD` o actualizar `COMMIT_POR_DEFECTO`. Del commit se toma solo el mapa; viewport, escala y dpi son los del script con que se corre.
+
 Unidades: en esta especificación, "px" son píxeles CSS del mapa en el navegador (en la captura, del viewport). Los píxeles del PNG se indican como "px de la imagen"; con escala 2, cada px CSS son 2 px de la imagen.
 
 - Viewport 1000 × 625 px (16:10), escala 2: 2000 × 1250 px de la imagen, marcado a 300 dpi (169 × 106 mm).
@@ -78,3 +80,4 @@ Registrar acá las decisiones de diseño con fecha.
 - 2026-11-23: la captura oculta las casillas de las referencias (`?captura` en la URL). Sin casillas, las referencias miden 223 px de ancho (242 con casillas) y quedan a 48 px de la cuenca con el viewport de 1000 × 625.
 - 2026-12-01: el color de las etiquetas de cursos de agua se toma del de la red hídrica en `simbologia.js` (`COLOR_ETIQUETAS` en `etiquetas.js`) en lugar de estar copiado en `map.css`. Se puede reemplazar por un color escrito a mano.
 - 2026-12-01: la etiqueta de la clase "Humedal artifical y aguas profundas" se corrige a "artificial"; el valor en `simbologia.js` y en los datos queda como viene.
+- 2026-12-01: la captura usa por defecto un commit fijo (`4d469d6`) en lugar de `HEAD`, para que los cambios al mapa que vienen después no entren en la captura de la página del IIIA.
