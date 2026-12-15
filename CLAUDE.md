@@ -20,3 +20,8 @@ python3 scripts/servidor.py 8000
 ```
 
 y abrir http://localhost:8000/pue/mapas/cuenca_reconquista/
+
+## Captura
+`python3 scripts/exportar_mapa.py` captura `HEAD`; `--commit REF` captura otro commit (el esquema viejo, sin unidades de humedal: `--commit mapa-base-2026-11-20`); `--sin-zoom` oculta los botones de zoom. Revisar la imagen: si sale sin mapa base (el IGN está lento), repetirla unos minutos después, no enseguida. Detalles en `docs/specs/reconquista.md`, "Captura en PNG".
+
+Con el sandbox de Claude Code, correr el script directamente fuera del sandbox: Chromium headless necesita crear su propio sandbox y adentro falla con "No usable sandbox". No usar `--no-sandbox` de Chromium. El navegador integrado de la app no está afectado.
