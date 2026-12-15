@@ -16,14 +16,16 @@ export function crearReferencias(mostrar) {
 
     div.innerHTML = '<h4>Referencias</h4>';
 
+    // Enlace opcional después del título de una sección o de la etiqueta de una
+    // clase, en una pestaña nueva. rel="noopener": la página abierta no puede
+    // acceder a esta (window.opener).
+    const enlaceHtml = (enlace, clase) => enlace
+      ? `<span class="${clase}"> - <a href="${enlace.url}" target="_blank" rel="noopener">${enlace.texto}</a></span>`
+      : '';
+
     entradasLeyenda().forEach(({ tipo, nombreCapa, valor, etiqueta, estilo, enlace }) => {
       if (tipo === 'seccion') {
-        // Enlace opcional después del título, en una pestaña nueva. rel="noopener":
-        // la página abierta no puede acceder a esta (window.opener).
-        const enlaceHtml = enlace
-          ? `<span class="ref_seccion_enlace"> - <a href="${enlace.url}" target="_blank" rel="noopener">${enlace.texto}</a></span>`
-          : '';
-        div.innerHTML += `<h5 class="ref_seccion">${etiqueta}${enlaceHtml}</h5>`;
+        div.innerHTML += `<h5 class="ref_seccion">${etiqueta}${enlaceHtml(enlace, 'ref_seccion_enlace')}</h5>`;
         return;
       }
 
@@ -35,6 +37,12 @@ export function crearReferencias(mostrar) {
           <svg class="ref_muestra" width="18" height="12">
             <polyline points="0,8 6,4 12,6 18,2" style="stroke:${estilo.color}; stroke-width:${estilo.weight}; stroke-opacity:${estilo.opacity}" />
           </svg>`;
+      } else if (tipo === 'punto') {
+        // Mismo radio que en el mapa (6 px con borde: 14 px de diámetro).
+        muestra = `
+          <svg class="ref_muestra" width="18" height="14">
+            <circle cx="9" cy="7" r="${estilo.radius}" style="fill:${estilo.fillColor}; fill-opacity:${estilo.fillOpacity}; stroke:${estilo.color}; stroke-width:${estilo.weight}; stroke-opacity:${estilo.opacity}" />
+          </svg>`;
       }
       // Sin data-valor cuando la capa tiene una sola clase.
       const atributoValor = valor === undefined ? '' : `data-valor="${valor}"`;
@@ -42,7 +50,7 @@ export function crearReferencias(mostrar) {
         <label class="ref_item">
           <input type="checkbox" checked data-capa="${nombreCapa}" ${atributoValor}>
           ${muestra}
-          <span>${etiqueta}</span>
+          <span>${etiqueta}${enlaceHtml(enlace, 'ref_item_enlace')}</span>
         </label>`;
     });
 

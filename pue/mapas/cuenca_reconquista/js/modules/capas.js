@@ -3,17 +3,27 @@ import { sectoresGeojson } from "geojs/sectores.js";
 import { redHidricaGeojson } from "geojs/red_hidrica.js";
 import { embalseRoggeroGeojson } from "geojs/embalse_roggero.js";
 import { unidadesHumedalGeojson } from "geojs/unidades_humedal.js";
+import { muestreoArtropodosGeojson } from "geojs/muestreo_artropodos.js";
+import { muestreoAguaGeojson } from "geojs/muestreo_agua.js";
+import { muestreoSedimentosGeojson } from "geojs/muestreo_sedimentos.js";
 import { SIMBOLOGIA, estiloMapa, etiquetaClase } from "modulos/simbologia.js";
 
 // Orden de dibujo, de abajo hacia arriba. Cada capa va en su propio panel de
 // Leaflet, así el orden se mantiene aunque se oculte y se vuelva a mostrar una
 // capa desde las referencias (sin paneles, la que se vuelve a agregar queda arriba).
 const PANELES = ['sectores', 'unidadesHumedal', 'embalseRoggero', 'redHidrica'];
+// Sitios de muestreo, encima de todo, también de las etiquetas. Artrópodos
+// arriba de los demás puntos.
+const PANELES_PUNTOS = ['muestreoSedimentos', 'muestreoAgua', 'muestreoArtropodos'];
 
 export function crearPaneles(map) {
-  // 400 es el panel de capas vectoriales por defecto; 600, el de marcadores (etiquetas).
+  // 400 es el panel de capas vectoriales por defecto; 600, el de marcadores
+  // (etiquetas); 650 y 700, los de tooltips y popups, que quedan arriba de los puntos.
   PANELES.forEach((nombre, i) => {
     map.createPane(nombre).style.zIndex = 401 + i;
+  });
+  PANELES_PUNTOS.forEach((nombre, i) => {
+    map.createPane(nombre).style.zIndex = 601 + i;
   });
 }
 
@@ -165,3 +175,39 @@ function popupUnidadHumedal(feature) {
   div.querySelector('span').textContent = etiquetaClase('unidadesHumedal', feature);
   return div;
 }
+
+
+// Sitios de muestreo: datos y título del popup de cada tipo. Las claves son
+// las de SIMBOLOGIA y PANELES_PUNTOS; el enlace al eje, el de la clase en SIMBOLOGIA.
+const SITIOS_MUESTREO = {
+  muestreoArtropodos: { geojson: muestreoArtropodosGeojson, titulo: 'Muestreo de artrópodos' },
+  muestreoAgua:       { geojson: muestreoAguaGeojson,       titulo: 'Muestreo de agua' },
+  muestreoSedimentos: { geojson: muestreoSedimentosGeojson, titulo: 'Muestreo de sedimentos' },
+};
+
+// nombreCapa: una de las claves de SITIOS_MUESTREO.
+export function crearSitiosMuestreo (nombreCapa) {
+  const { geojson, titulo } = SITIOS_MUESTREO[nombreCapa];
+  const { enlace } = SIMBOLOGIA[nombreCapa].clases[0];
+
+  const sitios = {
+    "nombre": nombreCapa
+  }
+
+  // Un círculo de tamaño fijo en px por punto, en el panel de su tipo.
+  sitios.capa = L.geoJson(geojson, {
+    pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
+      ...estiloMapa(nombreCapa, feature),
+      pane: nombreCapa,
+    }),
+  });
+
+  // El punto está en un panel encima de las demás capas, así que el click lo
+  // recibe él y no la unidad de humedal ni el punto de abajo; bindPopup además
+  // detiene la propagación hacia el mapa. Popup igual para todos los puntos del tipo.
+  sitios.capa.bindPopup(`
+    <strong>${titulo}</strong><br>
+    <a href="${enlace.url}" target="_blank" rel="noopener">${enlace.texto}</a>`);
+
+  return sitios;
+};

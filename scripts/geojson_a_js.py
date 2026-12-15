@@ -16,8 +16,11 @@ Las coordenadas tienen que estar en lon/lat WGS84 (CRS84). El script lo
 controla con el rango de las coordenadas y falla si alguna queda afuera; no
 reproyecta. Las geometrías se copian sin validarlas ni simplificarlas.
 
+Con --sin-propiedades, cada feature queda con "properties": {} (por ejemplo,
+para no publicar notas u observaciones de los datos que el mapa no usa).
+
 Uso, desde cualquier directorio:
-    python3 scripts/geojson_a_js.py ENTRADA [--salida ARCHIVO.js] [--variable NOMBRE]
+    python3 scripts/geojson_a_js.py ENTRADA [--salida ARCHIVO.js] [--variable NOMBRE] [--sin-propiedades]
 
 Por defecto la salida va junto a la entrada con extensión .js, y la variable
 es el nombre del archivo en camelCase seguido de "Geojson"
@@ -102,6 +105,8 @@ def main():
     p.add_argument("entrada", type=Path, help=".geojson o .geojsonl")
     p.add_argument("--salida", type=Path, help="módulo .js (por defecto, junto a la entrada)")
     p.add_argument("--variable", help="nombre de la constante exportada")
+    p.add_argument("--sin-propiedades", action="store_true",
+                   help='descartar las propiedades de las features ("properties": {})')
     args = p.parse_args()
 
     if args.entrada.suffix not in (".geojson", ".geojsonl"):
@@ -113,6 +118,8 @@ def main():
 
     nombre, features = leer_features(args.entrada)
     controlar_lon_lat(features, args.entrada)
+    if args.sin_propiedades:
+        features = [{**f, "properties": {}} for f in features]
     escribir_js(salida, variable, nombre, features)
 
     tipos = sorted({f["geometry"]["type"] for f in features if f["geometry"]})

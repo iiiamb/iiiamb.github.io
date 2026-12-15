@@ -1,7 +1,8 @@
 // Simbología de las capas del mapa y del panel de referencias.
 //
 // Cada capa tiene:
-//   tipo:    'poligono' o 'linea' (cómo se dibuja la muestra en la leyenda).
+//   tipo:    'poligono', 'linea' o 'punto' (cómo se dibuja la muestra en la leyenda).
+//            Los puntos son L.circleMarker: el estilo lleva además radius (px).
 //   enLeyenda: true si la capa aparece en el panel de referencias.
 //   seccion: título que agrupa las clases de la capa en la leyenda (opcional):
 //            { titulo, enlace }, con enlace opcional { texto, url } que se muestra
@@ -12,12 +13,17 @@
 //   leyenda: lo que cambia en la muestra de la leyenda respecto del mapa.
 //            En la leyenda, opacity es la opacidad de toda la muestra.
 //   clases:  en el orden de la leyenda; valor (del campo), etiqueta y estilo propio.
+//            enlace opcional { texto, url }: se muestra después de la etiqueta y
+//            abre en una pestaña nueva (los sitios de muestreo lo usan también en el popup).
 //
 // El orden de las capas acá es el orden en la leyenda. El orden de dibujo en el
 // mapa lo da PANELES en capas.js.
 //
 // Estilo en el mapa:     { ...mapa, ...clase.estilo }
 // Estilo en la leyenda:  { ...mapa, ...clase.estilo, ...leyenda }
+
+// Común a los sitios de muestreo; cada tipo agrega su fillColor.
+const ESTILO_PUNTO = { radius: 6, color: '#ffffff', weight: 1.5, opacity: 1, fillOpacity: 1 };
 
 export const SIMBOLOGIA = {
   sectores: {
@@ -76,6 +82,37 @@ export const SIMBOLOGIA = {
       { valor: 'Planicie de inundacion',              etiqueta: 'Planicie de inundación',              estilo: { color: '#b690fd', fillColor: '#c889fa' } },
     ],
   },
+  // Sitios de muestreo: círculos del mismo tamaño y borde blanco (ESTILO_PUNTO),
+  // un color por tipo. El enlace va a la página del PUE del trabajo de cada tipo
+  // (en la leyenda y en el popup).
+  muestreoArtropodos: {
+    tipo: 'punto',
+    enLeyenda: true,
+    seccion: { titulo: 'Sitios de muestreo' },
+    mapa: { ...ESTILO_PUNTO, fillColor: '#d81b60' },
+    leyenda: { },
+    clases: [
+      { etiqueta: 'Artrópodos', enlace: { texto: 'Eje 2', url: 'https://iiia.conicet.gov.ar/pue/productos-de-transformacion-de-ivermectina/' } },
+    ],
+  },
+  muestreoAgua: {
+    tipo: 'punto',
+    enLeyenda: true,
+    mapa: { ...ESTILO_PUNTO, fillColor: '#283593' },
+    leyenda: { },
+    clases: [
+      { etiqueta: 'Agua', enlace: { texto: 'Eje 2', url: 'https://iiia.conicet.gov.ar/pue/caracterizacion_integral_de_la_calidad_del_agua/' } },
+    ],
+  },
+  muestreoSedimentos: {
+    tipo: 'punto',
+    enLeyenda: true,
+    mapa: { ...ESTILO_PUNTO, fillColor: '#ff8f00' },
+    leyenda: { },
+    clases: [
+      { etiqueta: 'Sedimentos', enlace: { texto: 'Eje 3', url: 'https://iiia.conicet.gov.ar/pue/los-contaminantes-terminan-en-los-sedimentos-y-que-hacemos/' } },
+    ],
+  },
 };
 
 function buscarClase(capa, feature) {
@@ -108,6 +145,7 @@ export function entradasLeyenda() {
         nombreCapa,
         valor: clase.valor,
         etiqueta: clase.etiqueta,
+        enlace: clase.enlace,
         // Los estilos de la leyenda sobreescriben a los del mapa.
         estilo: { ...capa.mapa, ...clase.estilo, ...capa.leyenda },
       })),

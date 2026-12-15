@@ -23,7 +23,7 @@ Mapa base de presentación del Proyecto de Unidad Ejecutora. Se ve en https://ii
 | abajo a la izquierda | escala gráfica |
 | abajo a la derecha | referencias, encima de los créditos |
 
-Cada control se ubica con su `position` de Leaflet, en `map.js` y `referencias.js`. Todos quedan a 10 px de los bordes de la ventana, salvo los créditos, que van pegados al borde como es habitual en Leaflet. La escala necesita un ajuste en `map.css`, porque `leaflet.css` la deja a 5 px. Con 1000 × 625 px y las casillas visibles, la cuenca queda a 46 px del minimapa y a 68 px de las referencias.
+Cada control se ubica con su `position` de Leaflet, en `map.js` y `referencias.js`. Todos quedan a 10 px de los bordes de la ventana, salvo los créditos, que van pegados al borde como es habitual en Leaflet. La escala necesita un ajuste en `map.css`, porque `leaflet.css` la deja a 5 px. Con 1000 × 625 px y las casillas visibles, la cuenca queda a 46 px del minimapa y a 51 px de las referencias (344 px de alto con la sección "Sitios de muestreo").
 
 ## Créditos
 Abajo a la derecha, sin el prefijo de Leaflet, cada uno con enlace: IIIA + Argenmap + Leaflet + OpenStreetMap. OpenStreetMap va por el embalse del Dique Roggero.
@@ -35,20 +35,27 @@ Abajo a la derecha, sin el prefijo de Leaflet, cada uno con enlace: IIIA + Argen
 | Red hídrica | `red_hidrica.js` | 174 MultiLineString | `fid`, `Name`, `Tipo` | "Cursos de agua" |
 | Embalse Dique Roggero | `embalse_roggero.js` | 1 Polygon con 2 islas | tags de OSM y `@id`, `@version`, `@timestamp` | no; se oculta con "Cursos de agua" |
 | Unidades de humedal | `unidades_humedal.js` | 3929 MultiPolygon, algunos inválidos | `UH_nombre`, `Tipo_UH_id`, `UH_id`, `Area_ha`, `Perim_km`, `UPH_cod`, `UPH_nombre`, `SUPH_id` | 6 clases por `UH_nombre` |
+| Sitios de muestreo de artrópodos | `muestreo_artropodos.js` | 1 Point | ninguno | "Artrópodos", en "Sitios de muestreo" |
+| Sitios de muestreo de agua | `muestreo_agua.js` | 12 Point | ninguno | "Agua", en "Sitios de muestreo" |
+| Sitios de muestreo de sedimentos | `muestreo_sedimentos.js` | 7 Point | ninguno | "Sedimentos", en "Sitios de muestreo" |
 
 Todas en CRS84 (lon/lat WGS84). La red hídrica trae una coordenada z igual a 0.
 
-Para convertir una capa nueva (`.geojson` o `.geojsonl`, en CRS84) al formato de `js/geojs/`: `python3 scripts/geojson_a_js.py ENTRADA [--salida ARCHIVO.js] [--variable NOMBRE]`.
+Los sitios de muestreo vienen de `sitios_muestreo_{artropodos,agua,sedimentos}.geojsonl`, convertidos con `--sin-propiedades`: las notas y nombres de los datos no se publican. En agua hay dos sitios repetidos (a 0,5 y 1 m); se dejan los 12 como vienen.
+
+Para convertir una capa nueva (`.geojson` o `.geojsonl`, en CRS84) al formato de `js/geojs/`: `python3 scripts/geojson_a_js.py ENTRADA [--salida ARCHIVO.js] [--variable NOMBRE] [--sin-propiedades]`.
 
 ## Simbología
 Definida en un solo lugar, `js/modules/simbologia.js`, que usan las capas y el panel de referencias. La leyenda parte del estilo del mapa y puede ajustarlo: en el mapa los polígonos son semitransparentes para dejar ver el mapa base, en la leyenda (fondo blanco) se usa otra opacidad para que los colores se parezcan a los que se ven en el mapa.
 
 Cada clase se identifica por el `valor` del campo tal como viene en los datos; su `etiqueta` (en la leyenda y en el popup) puede corregirlo. En las unidades de humedal, las etiquetas llevan tildes (Bañado, Cañada, Planicie de inundación) y dicen "Humedal artificial y aguas profundas", aunque en los datos figura "artifical".
 
+Los sitios de muestreo son `L.circleMarker` (tamaño fijo en px, `radius` en el estilo), todos con el mismo estilo (`ESTILO_PUNTO`: radio 6, relleno opaco, borde blanco de 1.5 px) y un color por tipo: artrópodos magenta `#d81b60`, agua azul marino `#283593` y sedimentos ámbar `#ff8f00`. En la leyenda, la muestra es un círculo del mismo radio. Cada tipo tiene en su clase un `enlace` a la página del PUE de su trabajo, que se muestra después de la etiqueta en la leyenda y en el popup.
+
 El orden de las capas en `SIMBOLOGIA` es el de la leyenda, no el de dibujo.
 
 ## Orden de dibujo
-De abajo hacia arriba: sectores, unidades de humedal, embalse, red hídrica y, encima de todo, las etiquetas. Lo fija `PANELES` en `capas.js`: cada capa va en su propio panel de Leaflet, con z-index de 401 a 404; las etiquetas son marcadores y van en el panel de marcadores de Leaflet (600). El orden en que `map.js` agrega las capas no influye. Dentro de sectores y unidades de humedal, las clases se dibujan en el orden en que aparecen en los datos (ver la decisión del 2026-11-23 sobre las casillas).
+De abajo hacia arriba: sectores, unidades de humedal, embalse, red hídrica, etiquetas y, encima de todo, los sitios de muestreo de sedimentos, agua y artrópodos. Lo fijan `PANELES` y `PANELES_PUNTOS` en `capas.js`: cada capa va en su propio panel de Leaflet, con z-index de 401 a 404 y, los sitios de muestreo, de 601 a 603; las etiquetas son marcadores y van en el panel de marcadores de Leaflet (600). Los popups (700) quedan arriba de todo. El orden en que `map.js` agrega las capas no influye. Dentro de sectores y unidades de humedal, las clases se dibujan en el orden en que aparecen en los datos (ver la decisión del 2026-11-23 sobre las casillas).
 
 ## Etiquetas de cursos de agua
 En `etiquetas.js`, sobre la red hídrica: Arroyo Arias (fid 102), Arroyo La Choza (fid 53), Arroyo El Durazno (fid 54) y Río de la Reconquista (fid 55). El texto es `Name`. Cada etiqueta va centrada en una fracción del largo de la línea (`posicion` en `ETIQUETAS_CURSOS`), arriba de la línea y separada 3 px de ella, con una sola inclinación que se recalcula con cada zoom.
@@ -59,7 +66,7 @@ En `etiquetas.js`, sobre la red hídrica: Arroyo Arias (fid 102), Arroyo La Choz
 - `ETIQUETAS_CURSOS` también acepta `lado: 'abajo'` y `texto`, que ninguna etiqueta usa ahora.
 
 ## Interacciones
-- Actuales: zoom, desplazamiento, minimapa sincronizado, escala, referencias, etiquetas de cursos de agua desde zoom 10, popup al hacer click en una unidad de humedal, casillas en las referencias para ocultar capas, enlace "Eje 1" junto al título "Unidades de Humedal" de las referencias.
+- Actuales: zoom, desplazamiento, minimapa sincronizado, escala, referencias, etiquetas de cursos de agua desde zoom 10, popup al hacer click en una unidad de humedal o en un sitio de muestreo, casillas en las referencias para ocultar capas, enlace "Eje 1" junto al título "Unidades de Humedal" de las referencias y enlace al eje junto a cada tipo de sitio de muestreo.
 - Previstas: ver `docs/pendientes.md`.
 
 ## Captura en PNG
@@ -97,3 +104,4 @@ Registrar acá las decisiones de diseño con fecha.
 - 2026-12-01: la captura usa por defecto un commit fijo (`4d469d6`) en lugar de `HEAD`, para que los cambios al mapa que vienen después no entren en la captura de la página del IIIA.
 - 2026-12-01: controles reubicados porque el lado derecho del mapa quedaba sobrecargado: minimapa arriba a la izquierda, zoom arriba a la derecha y referencias abajo a la derecha (encima de los créditos). La escala sigue abajo a la izquierda: sin los botones de zoom a la izquierda, ya no hace falta el `margin-left: 54px`. En su lugar queda a 10 px de los bordes, como los demás controles; con los 5 px de `leaflet.css` se veía más pegada que los botones de zoom. `DESPLAZAMIENTO_CENTRO` se mantiene porque así se ve bien, aunque ya no sirve para alejar la cuenca del minimapa. La captura no incluye este cambio (usa el commit `4d469d6`).
 - 2026-12-01: en las referencias, el título de la sección dice "Unidades de Humedal - Eje 1". "Eje 1" enlaza a la página del PUE sobre el trabajo con que se hizo el inventario de unidades de humedal (https://iiia.conicet.gov.ar/pue/analisis-estructural-y-funcional-de-los-humedales-de-la-cuenca-del-rio-reconquista/). Se abre en una pestaña nueva, con `rel="noopener"`. Solo el título va en negrita; el guion y el enlace, no. `seccion` en `simbologia.js` pasa a ser `{ titulo, enlace: { texto, url } }`, con el enlace opcional. Con las casillas visibles, las referencias miden 245 px de ancho.
+- 2026-12-15: sitios de muestreo de artrópodos, agua y sedimentos, cada tipo en su capa (`crearSitiosMuestreo` en `capas.js`), sin las propiedades de los datos (`--sin-propiedades` en `geojson_a_js.py`). Se dibujan encima de todo, también de las etiquetas, en paneles de z-index 601 a 603; artrópodos arriba de agua y sedimentos. Como están encima, el click en un punto lo recibe el punto y no la unidad de humedal de abajo, y `bindPopup` no lo deja llegar al mapa. Popup: "Muestreo de <tipo>" en negrita y debajo el enlace al eje (artrópodos y agua, Eje 2, cada uno a su página; sedimentos, Eje 3), en una pestaña nueva. En las referencias, después de Unidades de Humedal, la sección "Sitios de muestreo" con una casilla por tipo y, junto a cada uno, el enlace a su eje: "Artrópodos - Eje 2", "Agua - Eje 2" y "Sedimentos - Eje 3" (el enlace se define en la clase, en `simbologia.js`, y lo usan la leyenda y el popup; hacer click en él no cambia la casilla). Todos los puntos del mismo tamaño y estilo, el del punto de artrópodos; entre agua y sedimentos no se hace nada especial donde se superponen (el sitio de agua de Moreno está a 18 m de uno de sedimentos): el click lo recibe el de arriba y no pasa al de abajo. Colores elegidos para que se vean sobre el río y sobre el fondo verdoso de la cuenca media y se distingan entre sí: el cian se perdía sobre el río y el naranja se parecía al magenta; un marrón se confundía con el mapa base.

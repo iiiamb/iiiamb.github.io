@@ -1,5 +1,5 @@
 import * as L from 'leaflet';
-import { crearPaneles, crearSectores, crearUnidadesHumedal, crearEmbalseRoggero, crearRedHidrica } from 'modulos/capas.js';
+import { crearPaneles, crearSectores, crearUnidadesHumedal, crearEmbalseRoggero, crearRedHidrica, crearSitiosMuestreo } from 'modulos/capas.js';
 import { crearReferencias } from 'modulos/referencias.js'
 import { crearEtiquetasCursos } from 'modulos/etiquetas.js';
 import { minimap } from "modulos/minimap.js";
@@ -161,6 +161,15 @@ function init () {
   // Agregar etiquetas de cursos de agua (se muestran según el zoom).
   const etiquetasCursos = crearEtiquetasCursos(map);
 
+  // Agregar sitios de muestreo (paneles encima de todo, ver PANELES_PUNTOS).
+  const muestreoArtropodos = crearSitiosMuestreo('muestreoArtropodos');
+  const muestreoAgua = crearSitiosMuestreo('muestreoAgua');
+  const muestreoSedimentos = crearSitiosMuestreo('muestreoSedimentos');
+  [muestreoArtropodos, muestreoAgua, muestreoSedimentos].forEach(sitios => sitios.capa.addTo(map));
+
+  // Casilla de una capa de una sola clase: la agrega o la quita del mapa.
+  const mostrarCapa = capa => (valor, visible) => visible ? capa.addTo(map) : capa.remove();
+
   // Agregar referencias, con lo que hace cada casilla al tildarla o destildarla.
   const referencias = crearReferencias({
     sectores: cuenca.mostrarClase,
@@ -170,6 +179,9 @@ function init () {
       [redHidrica.capa, embalseRoggero.capa].forEach(capa => visible ? capa.addTo(map) : capa.remove());
       etiquetasCursos.mostrar(visible);
     },
+    muestreoArtropodos: mostrarCapa(muestreoArtropodos.capa),
+    muestreoAgua: mostrarCapa(muestreoAgua.capa),
+    muestreoSedimentos: mostrarCapa(muestreoSedimentos.capa),
   });
   referencias.addTo(map);
 };
