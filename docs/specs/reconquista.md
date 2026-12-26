@@ -34,6 +34,7 @@ En este documento, "px" son píxeles CSS del mapa en el navegador (en la captura
 ## Restricciones
 - Sitio estático en GitHub Pages, publicado desde `main` (Jekyll por defecto, sin build propio).
 - Leaflet 1.9.4 como módulo ES desde unpkg, resuelto con `importmap` en `index.html`.
+- El mapa ocupa toda la ventana: `html`, `body` y `#map` con `width: 100%` y `height: 100%` (estilos en línea en `index.html`). No usar `100vh`: en el celular es el alto sin la barra de direcciones, y la parte de abajo del mapa queda fuera de la pantalla.
 - Datos como módulos JS (`export const`) en `js/geojs/`.
 - La página del PUE (https://iiia.conicet.gov.ar/pue/) no admite mapas web ni iframes: muestra una captura del mapa que enlaza a la GitHub Page. Cuando cambia el aspecto del mapa hay que actualizar esa captura.
 
