@@ -1,20 +1,22 @@
 import * as L from 'leaflet';
 import { entradasLeyenda } from 'modulos/simbologia.js';
+import { crearDesplegable } from 'modulos/desplegable.js';
 
 // mostrar: por cada capa de la leyenda (nombre en SIMBOLOGIA), una función
 // (valor, visible) que muestra u oculta la clase con ese valor.
-export function crearReferencias(mostrar) {
+// abierto: si el panel arranca desplegado.
+export function crearReferencias(mostrar, abierto) {
   // Abajo a la derecha, sobre los créditos (en las esquinas de abajo, Leaflet
   // apila cada control nuevo encima de los anteriores).
   const panelReferencias = L.control({ position: 'bottomright' });
 
   panelReferencias.onAdd = function () {
-    const div = L.DomUtil.create('div', 'info legend');
-    // Que tildar una casilla no haga click ni zoom en el mapa.
-    L.DomEvent.disableClickPropagation(div);
-    L.DomEvent.disableScrollPropagation(div);
-
-    div.innerHTML = '<h4>Referencias</h4>';
+    const { panel, contenido: div } = crearDesplegable({
+      clase: 'legend',
+      titulo: 'Referencias',
+      hacia: 'arriba',
+      abierto,
+    });
 
     // Enlace opcional después del título de una sección o de la etiqueta de una
     // clase, en una pestaña nueva. rel="noopener": la página abierta no puede
@@ -64,7 +66,7 @@ export function crearReferencias(mostrar) {
       casilla.addEventListener('change', () => mostrarCapa(casilla.dataset.valor, casilla.checked));
     });
 
-    return div;
+    return panel;
   };
 
   return panelReferencias;

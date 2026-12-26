@@ -24,6 +24,7 @@ y abrir http://localhost:8000/pue/mapas/cuenca_reconquista/
 - `js/modules/capas.js`: capas de Leaflet, paneles y popups → "Capas", "Orden de dibujo", "Popups".
 - `js/modules/simbologia.js`: estilo, clases y enlaces de cada capa → "Simbología".
 - `js/modules/referencias.js`: panel de referencias → "Referencias".
+- `js/modules/desplegable.js`: barra para plegar el minimapa y las referencias → "Controles".
 - `js/modules/etiquetas.js`: nombres de los cursos de agua → "Etiquetas de cursos de agua".
 - `css/map.css`: controles, referencias y etiquetas.
 - `scripts/servidor.py`, `scripts/geojson_a_js.py`, `scripts/exportar_mapa.py`: servidor local, conversión de capas y captura.
@@ -44,14 +45,16 @@ Código: `js/map.js` (`ZOOM_INICIAL`, `DESPLAZAMIENTO_CENTRO`), `js/modules/mini
 - Minimapa: Argenmap en color (IGN), zoom máximo 15. Sigue al mapa principal con 5 niveles de zoom menos, centrado en el mismo punto, y muestra la vista actual con un recuadro naranja. No responde a clicks, arrastre ni rueda.
 
 ## Controles
-Código: `position` de cada control en `js/map.js` y `js/modules/referencias.js`; márgenes de la escala en `css/map.css`.
+Código: `position` de cada control en `js/map.js` y `js/modules/referencias.js`; barra para plegar en `js/modules/desplegable.js` (`crearDesplegable`); estilos en `css/map.css`.
 
 - Arriba a la izquierda: minimapa.
 - Arriba a la derecha: botones de zoom.
 - Abajo a la izquierda: escala gráfica (métrica).
 - Abajo a la derecha: referencias, encima de los créditos.
 
-Todos quedan a 10 px de los bordes de la ventana, salvo los créditos, que van pegados al borde como es habitual en Leaflet. La escala necesita un ajuste en `map.css`, porque `leaflet.css` la deja a 5 px. Con 1000 × 625 px y las casillas visibles, la cuenca queda a 46 px del minimapa y a 51 px de las referencias (344 px de alto).
+Todos quedan a 10 px de los bordes de la ventana, salvo los créditos, que van pegados al borde como es habitual en Leaflet. La escala necesita un ajuste en `map.css`, porque `leaflet.css` la deja a 5 px. Con 1000 × 625 px y las casillas visibles, la cuenca queda a 35 px del minimapa y a 41 px de las referencias (245 × 335 px), medidos como la distancia mínima entre el borde del panel y el contorno de los sectores.
+
+Minimapa y referencias se pliegan con una barra con título ("Ubicación", "Referencias") y una flecha tipo ">" que apunta hacia donde se moverá el contenido al hacer click. La barra queda del lado del borde del mapa: arriba en el minimapa, que se despliega hacia abajo, y abajo en las referencias, que se despliegan hacia arriba. En pantallas de hasta 600 px de ancho (`pantallaAngosta` en `map.js`) arrancan plegados; en las demás, desplegados. Al desplegar el minimapa, `map.js` recalcula su tamaño y su vista, porque plegado mide 0 px.
 
 ## Créditos
 Código: `js/map.js`.
@@ -122,7 +125,7 @@ Código: `scripts/exportar_mapa.py` (`VIEWPORT`, `ESCALA`, `DPI`); modo captura 
 
 - Sin `--commit`, captura `HEAD` (avisa si hay cambios sin commitear en el mapa, que no entran). Con `--commit`, cualquier commit, rama o etiqueta. Del commit se toma solo el mapa; viewport, escala y dpi son los del script con que se corre.
 - Viewport 1000 × 625 px (16:10), escala 2: 2000 × 1250 px de la imagen, marcado a 300 dpi (169 × 106 mm).
-- Abre el mapa con `?captura`: `map.js` agrega la clase `captura` a `<html>` y `map.css` oculta las casillas de las referencias. Sin casillas, las referencias miden 226 × 344 px y quedan a 70 px de la cuenca (medido en `5f9b775`).
+- Abre el mapa con `?captura`: `map.js` agrega la clase `captura` a `<html>` y `map.css` oculta las casillas de las referencias y las flechas de los paneles. Minimapa y referencias salen desplegados. Sin casillas, las referencias miden 226 × 335 px y quedan a 59 px de la cuenca; el minimapa mide 200 × 264 px y queda a 35 px (misma medición que en "Controles").
 - Los botones de zoom quedan en la captura, salvo con `--sin-zoom`: el script agrega al `index.html` de la copia extraída un estilo que los oculta, así que funciona con cualquier commit sin cambiar el mapa. La salida por defecto lleva entonces el sufijo `_sin_zoom`.
 - Chromium headless necesita crear su propio sandbox: dentro del sandbox de Claude Code falla con "No usable sandbox", así que el script se corre fuera de él (ver `CLAUDE.md`).
 - No depende solo del commit: Leaflet (fijado en 1.9.4) y las teselas del IGN se descargan al capturar. Dos corridas seguidas difieren en unos pocos píxeles del minimapa (diferencia máxima 2/255).

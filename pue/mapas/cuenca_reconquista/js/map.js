@@ -3,6 +3,7 @@ import { crearPaneles, crearSectores, crearUnidadesHumedal, crearEmbalseRoggero,
 import { crearReferencias } from 'modulos/referencias.js'
 import { crearEtiquetasCursos } from 'modulos/etiquetas.js';
 import { minimap } from "modulos/minimap.js";
+import { crearDesplegable } from 'modulos/desplegable.js';
 
 function init () {
 
@@ -11,6 +12,9 @@ function init () {
   if (new URLSearchParams(location.search).has('captura')) {
     document.documentElement.classList.add('captura');
   }
+
+  // En pantallas angostas (celular) el minimapa y las referencias arrancan plegados.
+  const pantallaAngosta = window.matchMedia('(max-width: 600px)').matches;
 
   const URL_ARGENMAP_GRIS = 'https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/mapabase_gris@EPSG%3A3857@png/{z}/{x}/{-y}.png'
   // Capa argenmap gris
@@ -99,13 +103,19 @@ function init () {
 
   // onAdd(): Crear y devolver el elemento DOM del panel
   mmCtrl.onAdd = function (map) {
-    // crear un elemento div de clase mm_panel
-    const panel = L.DomUtil.create('div', 'mm_panel');
-    // deshabilitar propagación de eventos para este elemento
-    L.DomEvent.disableScrollPropagation(panel);
-    L.DomEvent.disableClickPropagation(panel);
+    const { panel, contenido } = crearDesplegable({
+      clase: 'mm_panel',
+      titulo: 'Ubicación',
+      hacia: 'abajo',
+      abierto: !pantallaAngosta,
+      // Plegado, el minimapa mide 0 px: al abrirlo hay que recalcular su tamaño y vista.
+      alAbrir: () => {
+        mm.invalidateSize();
+        mm.setView(map.getBounds().getCenter(), map.getZoom() - 5);
+      },
+    });
     // crear el contenedor para el minimapa
-    const container = L.DomUtil.create('div', 'mm_container', panel);
+    const container = L.DomUtil.create('div', 'mm_container', contenido);
     container.id = "minimap";
 
     return panel;
@@ -182,7 +192,7 @@ function init () {
     muestreoArtropodos: mostrarCapa(muestreoArtropodos.capa),
     muestreoAgua: mostrarCapa(muestreoAgua.capa),
     muestreoSedimentos: mostrarCapa(muestreoSedimentos.capa),
-  });
+  }, !pantallaAngosta);
   referencias.addTo(map);
 };
 

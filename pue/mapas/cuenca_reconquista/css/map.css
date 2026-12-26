@@ -1,16 +1,62 @@
-.mm_panel {
-  width: 200px;
-  height: 250px;
+/* Paneles desplegables (desplegable.js): minimapa y referencias */
+.desplegable {
   display: flex;
+  flex-direction: column;
   background: white;
   box-shadow: 0 0 15px rgba(0,0,0,0.2);
   border-radius: 5px;
 }
 
+/* La barra queda del lado del borde del mapa: abajo si se despliega hacia arriba. */
+.desplegable.hacia_arriba {
+  flex-direction: column-reverse;
+}
+
+.desplegable_barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 10px;
+  border: 0;
+  background: none;
+  font: bold 12px Arial, sans-serif;
+  color: #333;
+  cursor: pointer;
+}
+
+.desplegable.plegado .desplegable_contenido {
+  display: none;
+}
+
+/* Flecha tipo ">" hecha con dos bordes; rotada 45° apunta hacia abajo. */
+.desplegable_flecha {
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+/* Apunta hacia arriba cuando al hacer click el contenido se mueve hacia arriba. */
+.desplegable.hacia_arriba.plegado .desplegable_flecha,
+.desplegable.hacia_abajo:not(.plegado) .desplegable_flecha {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+/* Sin flecha en la captura (?captura en la URL, ver map.js) */
+.captura .desplegable_flecha {
+  display: none;
+}
+
+.mm_panel .desplegable_contenido {
+  padding: 0 10px 10px;
+}
+
 #minimap {
   width: 180px;
   height: 230px;
-  margin: auto;
 }
 
 /* Escala a 10 px de los bordes, como los demás controles (leaflet.css le da 5 px). */
@@ -24,20 +70,14 @@
 
 /* Panel de referencias */
 .legend {
-  background-color: white;
-  padding: 10px;
-  border-radius: 5px;
-  box-shadow: 0 0 15px rgba(0,0,0,0.2);
   font-family: Arial, sans-serif;
   font-size: 11px;
   line-height: 15px;
   color: #333;
 }
 
-.legend h4 {
-  margin: 0 0 8px;
-  font-size: 12px;
-  font-weight: bold;
+.legend .desplegable_contenido {
+  padding: 10px 10px 0;
 }
 
 /* Título de un grupo de referencias (seccion en simbologia.js) */
