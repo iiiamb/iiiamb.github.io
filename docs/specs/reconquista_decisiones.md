@@ -87,5 +87,10 @@ Opción `--sin-zoom` en `exportar_mapa.py` para capturar sin los botones de zoom
 ## 2026-12-26 · Minimapa y referencias plegables
 Minimapa y referencias se pueden plegar, en escritorio y en el celular: en el celular los dos paneles tapaban casi toda la pantalla. Cada uno tiene una barra delgada con título ("Ubicación" para el minimapa, "Referencias") y una flecha tipo ">" que apunta hacia donde se moverá el contenido al hacer click; la barra reemplaza al título "Referencias" que estaba dentro del panel. La barra queda del lado del borde del mapa y el contenido se abre hacia el centro: el minimapa, arriba a la izquierda, se despliega hacia abajo; las referencias, abajo a la derecha, hacia arriba. Desplegados, el minimapa muestra la flecha hacia arriba y las referencias hacia abajo. En pantallas de hasta 600 px de ancho arrancan plegados; en las demás, desplegados. En la captura salen desplegados y sin flecha. Con la barra, el minimapa pasa de 250 a 264 px de alto y las referencias, de 344 a 335.
 
+Modificada por «2026-12-26 · Flechas en la captura»: la captura muestra las flechas.
+
 ## 2026-12-26 · Alto del mapa en el celular
 `<html>` pasa de `width: 100vw; height: 100vh` a `width: 100%; height: 100%`. En los navegadores de celular, `100vh` es el alto de la pantalla sin la barra de direcciones: mientras la barra se ve, la página era más alta que lo visible y quedaban fuera la barra de las referencias, la escala y los créditos. `100vw` incluye el ancho de la barra de desplazamiento.
+
+## 2026-12-26 · Flechas en la captura
+La captura muestra las barras de los paneles con sus flechas, igual que el mapa web; solo oculta las casillas de las referencias. Los botones de zoom también quedan.
