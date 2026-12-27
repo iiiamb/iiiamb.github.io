@@ -60,7 +60,7 @@ Minimapa y referencias se pliegan con una barra con título ("Ubicación", "Refe
 ## Créditos
 Código: `js/map.js`.
 
-Abajo a la derecha, sin el prefijo de Leaflet, cada uno con enlace: IIIA + Argenmap + Leaflet + OpenStreetMap. OpenStreetMap va por el embalse del Dique Roggero.
+Abajo a la derecha, sin el prefijo de Leaflet, cada uno con enlace: PUE | IIIA + Argenmap + Leaflet + OpenStreetMap. PUE | IIIA enlaza a la página del PUE (https://iiia.conicet.gov.ar/pue/), porque el mapa es de ese proyecto. OpenStreetMap va por el embalse del Dique Roggero. Los enlaces se abren en una pestaña nueva. El texto que aparece al pasar el mouse (`title`) es siempre el título de la página a la que apunta el enlace, tal como lo da esa página.
 
 ## Capas
 Código: datos en `js/geojs/`; las capas de Leaflet se crean en `js/modules/capas.js` (`crearSectores`, `crearRedHidrica`, `crearEmbalseRoggero`, `crearUnidadesHumedal`, `crearSitiosMuestreo`) y se agregan en `js/map.js`.

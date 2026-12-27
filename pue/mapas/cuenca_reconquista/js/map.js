@@ -85,12 +85,12 @@ function init () {
   attrCtrl.addTo(map);
 
   // Construir hiperlink anchors
-  const iiiaAttr = '<a href="https://iiia.conicet.gov.ar/" title="IIIA | Instituto de Investigación e Ingeniería Ambiental" target="_blank">IIIA</a>';
+  const pueAttr = '<a href="https://iiia.conicet.gov.ar/pue/" title="PUE | IIIA" target="_blank">PUE | IIIA</a>';
   const osmAttr = '<a href="https://www.openstreetmap.org" title="OpenStreetMap" target="_blank">OpenStreetMap</a>';
   const argenmapAttr = '<a href="https://www.ign.gob.ar/AreaServicios/Argenmap/Introduccion" title="Introducción | Instituto Geográfico Nacional" target="_blank">Argenmap</a>';
   const leafletAttr = '<a href="https://leafletjs.com/" title="Leaflet - a JavaScript library for interactive maps" target="_blank">Leaflet</a>';
   // Construir el contenido html
-  const attrContents = [iiiaAttr, argenmapAttr, leafletAttr, osmAttr].join(' + ');
+  const attrContents = [pueAttr, argenmapAttr, leafletAttr, osmAttr].join(' + ');
   // Asignar contenido al elemento del control
   attrCtrl.getContainer().innerHTML = attrContents;
 
